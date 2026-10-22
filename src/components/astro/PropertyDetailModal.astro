@@ -207,18 +207,20 @@ const properties = await Promise.all(
               {/* Footer */}
               <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-6 border-t border-border">
                 <p class="text-warm-gray-light text-[12px]">Listed by {d.listedBy}</p>
-                <button
-                  type="button"
-                  data-enquiry-open
-                  data-variant="buyer"
-                  data-listing-id={property.id}
-                  class="inline-flex items-center justify-center gap-3 px-8 py-3.5 bg-charcoal text-white text-[11px] font-medium tracking-[0.2em] uppercase hover:bg-gold transition-all duration-300 focus-visible:outline-gold group"
-                >
-                  Contact Now
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="transition-transform duration-300 group-hover:translate-x-1">
-                    <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </button>
+                {property.status !== "Sold" && (
+                  <button
+                    type="button"
+                    data-enquiry-open
+                    data-variant="buyer"
+                    data-listing-id={property.id}
+                    class="inline-flex items-center justify-center gap-3 px-8 py-3.5 bg-charcoal text-white text-[11px] font-medium tracking-[0.2em] uppercase hover:bg-gold transition-all duration-300 focus-visible:outline-gold group"
+                  >
+                    Contact Now
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="transition-transform duration-300 group-hover:translate-x-1">
+                      <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                )}
               </div>
             </div>
           </div>

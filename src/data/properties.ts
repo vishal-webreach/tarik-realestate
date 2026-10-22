@@ -3,7 +3,7 @@
 // Replace with PHP/MySQL API data in future backend integration
 // ============================================================
 
-import mountVernon from "../assets/properties/mountVernon.jpg";
+import mountVernon from "../assets/photos/brickTownhome.jpg";
 import northFairfax from "../assets/photos/suburbanHome.jpg";
 import kingSt from "../assets/properties/kingSt.jpg";
 import seminaryRd from "../assets/photos/brickMansion.jpg";
@@ -75,7 +75,7 @@ export const featuredProperties: Property[] = [
   {
     id: "1",
     title: "3501 Groveton St",
-    status: "For Sale",
+    status: "Sold",
     price: 599000,
     priceDisplay: "$599,000",
     address: "3501 Groveton St",
@@ -202,7 +202,7 @@ export const featuredProperties: Property[] = [
     sqft: 2240,
     sqftDisplay: "2,240",
     image: mountVernon,
-    imageAlt: "Colonial brick home exterior",
+    imageAlt: "Brick townhome exterior under blue sky",
     slug: "mount-vernon-ave-alexandria-va",
     featured: true,
   },
