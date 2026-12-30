@@ -1,0 +1,25 @@
+---
+// Wraps the brokerage's name or logo in a link to Tarik's Keller Williams
+// profile. Until `agent.brokerUrl` is set in site-config.ts it renders the
+// same content unlinked.
+import { siteConfig } from "../../data/site-config";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const { brokerUrl, broker, fullName } = siteConfig.agent;
+---
+
+{brokerUrl ? (
+  <a
+    href={brokerUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`${fullName} at ${broker} (opens in a new tab)`}
+    class:list={["hover:text-gold transition-colors duration-200 focus-visible:outline-gold", className]}
+  ><slot /></a>
+) : (
+  <span class={className}><slot /></span>
+)}

@@ -24,6 +24,7 @@ export interface Area {
 }
 
 export const serviceAreas: Area[] = [
+  // Primary markets first, then the rest alphabetically
   {
     id: "alexandria",
     name: "Alexandria",
@@ -33,12 +34,36 @@ export const serviceAreas: Area[] = [
     slug: "alexandria-va",
   },
   {
+    id: "fairfax-county",
+    name: "Fairfax County",
+    description: "Top-rated schools, established neighborhoods, and strong market values.",
+    image: suburbanHome,
+    imageAlt: "Fairfax County suburban homes",
+    slug: "fairfax-county-va",
+  },
+  {
     id: "arlington",
     name: "Arlington",
     description: "Urban amenities, walkable communities, and proximity to Washington DC.",
     image: brickTownhome,
     imageAlt: "Townhomes representative of Arlington, Virginia",
     slug: "arlington-va",
+  },
+  {
+    id: "loudoun",
+    name: "Loudoun County",
+    description: "Fast-growing communities, wineries, and top-tier schools.",
+    image: brickMansion,
+    imageAlt: "Home representative of Loudoun County, Virginia",
+    slug: "loudoun-county-va",
+  },
+  {
+    id: "prince-william",
+    name: "Prince William County",
+    description: "Diverse, affordable communities with strong commuter access.",
+    image: kingSt,
+    imageAlt: "Home representative of Prince William County, Virginia",
+    slug: "prince-william-county-va",
   },
   {
     id: "clarke",
@@ -55,14 +80,6 @@ export const serviceAreas: Area[] = [
     image: brickMansion,
     imageAlt: "Historic home representative of Culpeper, Virginia",
     slug: "culpeper-va",
-  },
-  {
-    id: "fairfax-county",
-    name: "Fairfax County",
-    description: "Top-rated schools, established neighborhoods, and strong market values.",
-    image: suburbanHome,
-    imageAlt: "Fairfax County suburban homes",
-    slug: "fairfax-county-va",
   },
   {
     id: "fairfax-city",
@@ -105,14 +122,6 @@ export const serviceAreas: Area[] = [
     slug: "fredericksburg-va",
   },
   {
-    id: "loudoun",
-    name: "Loudoun County",
-    description: "Fast-growing communities, wineries, and top-tier schools.",
-    image: brickMansion,
-    imageAlt: "Home representative of Loudoun County, Virginia",
-    slug: "loudoun-county-va",
-  },
-  {
     id: "manassas",
     name: "Manassas",
     description: "Historic battlefields alongside family-friendly neighborhoods.",
@@ -135,14 +144,6 @@ export const serviceAreas: Area[] = [
     image: mountVernon,
     imageAlt: "Home representative of Orange County, Virginia",
     slug: "orange-county-va",
-  },
-  {
-    id: "prince-william",
-    name: "Prince William County",
-    description: "Diverse, affordable communities with strong commuter access.",
-    image: kingSt,
-    imageAlt: "Home representative of Prince William County, Virginia",
-    slug: "prince-william-county-va",
   },
   {
     id: "rappahannock",

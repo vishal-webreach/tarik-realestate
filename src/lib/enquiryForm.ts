@@ -44,7 +44,7 @@ function isValidPhone(value: string): boolean {
   return digits >= 10 && digits <= 15;
 }
 
-export type FieldName = "name" | "email" | "phone" | "message" | "location" | "propertyType";
+export type FieldName = "name" | "email" | "phone" | "message" | "address" | "location" | "propertyType";
 
 export interface FieldError {
   field: FieldName;

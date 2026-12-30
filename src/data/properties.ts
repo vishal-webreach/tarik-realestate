@@ -70,7 +70,7 @@ export interface Property {
   details?: PropertyDetails;
 }
 
-// Featured active listings
+// Shown in the homepage "Recent Sales" section
 export const featuredProperties: Property[] = [
   {
     id: "1",
@@ -228,7 +228,8 @@ export const featuredProperties: Property[] = [
   },
 ];
 
-// Recent sales — placeholder until actual sales data provided
+// Sample sales for the hidden "Recently Sold" section — placeholder until
+// actual sales data provided
 export const recentSales: Property[] = [
   {
     id: "s1",

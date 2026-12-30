@@ -17,7 +17,7 @@ return [
     // Who gets notified when a lead comes in.
     'business_name' => 'Tarik Real Estate',
     'agent_name' => 'Tarik Jabrane',
-    'agent_email' => 'tarikrealestate@gmail.com',
+    'agent_email' => 'tjabrane@kw.com',
     'agent_phone' => '703-862-1119',
 
     // Optional extra recipients on the agent notification email only (never

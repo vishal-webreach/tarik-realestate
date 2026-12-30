@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import { siteConfig } from "../../data/site-config";
+import BrokerLink from "./BrokerLink.astro";
+import brokerLogo from "../../assets/branding/kellerwilliams_realty_united_logo.png";
 import agentPhoto from "../../assets/profile/profile-4.jpg";
 ---
 
@@ -17,8 +19,12 @@ import agentPhoto from "../../assets/profile/profile-4.jpg";
           <div class="relative overflow-hidden aspect-3/4 max-w-120 mx-auto lg:mx-0">
             <Image
               src={agentPhoto}
-              alt={`${siteConfig.agent.fullName}, ${siteConfig.agent.title} — Tarik Real Estate, Alexandria, Virginia`}
+              alt={`${siteConfig.agent.fullName}, ${siteConfig.agent.title} — Tarik Real Estate, Northern Virginia`}
               loading="lazy"
+              width={960}
+              widths={[480, 720, 960]}
+              sizes="(min-width: 520px) 480px, 100vw"
+              quality={70}
               class="w-full h-full object-cover object-top"
             />
           </div>
@@ -31,7 +37,10 @@ import agentPhoto from "../../assets/profile/profile-4.jpg";
           <div class="absolute bottom-6 right-4 lg:top-6 lg:bottom-auto lg:-right-8 bg-white border border-border px-6 py-4 shadow-lg">
             <p class="font-serif text-charcoal text-lg font-medium leading-tight">{siteConfig.agent.fullName}</p>
             <p class="text-gold text-[10px] tracking-[0.2em] uppercase font-medium mt-1">{siteConfig.agent.title}</p>
-            <p class="text-warm-gray text-[11px] mt-1">Alexandria, VA</p>
+            <p class="text-warm-gray text-[11px] mt-1">Northern Virginia</p>
+            <BrokerLink class="block mt-3 pt-3 border-t border-border">
+              <Image src={brokerLogo} alt={siteConfig.agent.broker} width={384} quality={85} loading="lazy" class="w-32 h-auto" />
+            </BrokerLink>
           </div>
         </div>
       </div>

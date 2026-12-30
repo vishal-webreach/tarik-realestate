@@ -1,0 +1,9 @@
+---
+// Self-hosted fonts, configured in astro.config.mjs. Astro downloads the files
+// at build time and serves them from our own domain — visitors never contact
+// Google Fonts. Only the two upright faces used above the fold are preloaded.
+import { Font } from "astro:assets";
+---
+
+<Font cssVariable="--font-inter" preload />
+<Font cssVariable="--font-playfair" preload={[{ style: "normal" }]} />

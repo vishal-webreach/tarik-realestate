@@ -65,6 +65,9 @@ import { articles } from "../../data/insights";
                 loading="lazy"
                 width={800}
                 height={500}
+                widths={[400, 600, 800]}
+                sizes="(min-width: 768px) 33vw, 100vw"
+                quality={65}
                 class="w-full h-full object-cover object-center transition-transform duration-600 group-hover:scale-105"
               />
               {/* Category badge */}
@@ -125,15 +128,18 @@ import { articles } from "../../data/insights";
         </svg>
       </button>
 
-      {articles.map((article, index) => (
+      {articles.map((article) => (
         <div data-article-panel={article.id} hidden>
           <div class="relative overflow-hidden aspect-video">
             <Image
               src={article.image}
               alt={article.imageAlt}
-              loading={index === 0 ? "eager" : "lazy"}
+              loading="lazy"
               width={1000}
               height={560}
+              widths={[600, 1000]}
+              sizes="(min-width: 672px) 672px, 100vw"
+              quality={65}
               class="w-full h-full object-cover object-center"
             />
           </div>

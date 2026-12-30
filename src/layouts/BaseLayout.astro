@@ -3,6 +3,7 @@ import { getImage } from "astro:assets";
 import Header from "../components/react/Header";
 import Footer from "../components/astro/Footer.astro";
 import ScrollToTopButton from "../components/astro/ScrollToTopButton.astro";
+import MobileCtaBar from "../components/astro/MobileCtaBar.astro";
 import GoogleTagManager from "../components/astro/GoogleTagManager.astro";
 import GoogleTagManagerNoscript from "../components/astro/GoogleTagManagerNoscript.astro";
 import GoogleAnalytics from "../components/astro/GoogleAnalytics.astro";
@@ -11,6 +12,8 @@ import PropertyDetailModal from "../components/astro/PropertyDetailModal.astro";
 import { siteConfig, seoConfig } from "../data/site-config";
 import { BASE_URL } from "../lib/baseUrl";
 import brickMansion from "../assets/photos/brickMansion.jpg";
+import Fonts from "../components/astro/Fonts.astro";
+import { getLogos } from "../lib/branding";
 import crest from "../assets/branding/crest.png";
 import "../styles/global.css";
 
@@ -27,6 +30,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = await getImage({ src: brickMansion, width: 1200, height: 630, format: "jpg" });
 const ogImageURL = new URL(ogImage.src, Astro.site);
 
+const logos = await getLogos();
 const logoURL = new URL(crest.src, Astro.site);
 
 // https://schema.org/RealEstateAgent — lets search engines and AI assistants
@@ -49,6 +53,10 @@ const structuredData = {
   },
   areaServed: siteConfig.areasServed,
   sameAs: Object.values(siteConfig.socialLinks),
+  parentOrganization: {
+    "@type": "Organization",
+    name: siteConfig.agent.broker,
+  },
   employee: {
     "@type": "Person",
     name: siteConfig.agent.fullName,
@@ -59,10 +67,10 @@ const structuredData = {
 
 <html lang="en">
   <head>
-    <GoogleTagManager />
-    <GoogleAnalytics />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <GoogleTagManager />
+    <GoogleAnalytics />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={seoConfig.keywords.join(", ")} />
@@ -93,12 +101,7 @@ const structuredData = {
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <Fonts />
 
     <link rel="icon" href={`${BASE_URL}favicon.ico`} sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href={`${BASE_URL}favicon-32x32.png`} />
@@ -118,7 +121,7 @@ const structuredData = {
       Skip to main content
     </a>
 
-    <Header client:load />
+    <Header client:idle logos={logos} />
 
     <main id="main-content">
       <slot />
@@ -127,6 +130,7 @@ const structuredData = {
     <Footer />
 
     <ScrollToTopButton />
+    <MobileCtaBar />
 
     <EnquiryModal client:idle />
     <PropertyDetailModal />
@@ -139,14 +143,14 @@ const structuredData = {
         const trigger = (event.target as HTMLElement).closest<HTMLElement>("[data-enquiry-open]");
         if (!trigger) return;
         event.preventDefault();
-        window.dispatchEvent(
-          new CustomEvent("enquiry:open", {
-            detail: {
-              listingId: trigger.dataset.listingId,
-              variant: trigger.dataset.variant,
-            },
-          })
-        );
+        const detail = {
+          listingId: trigger.dataset.listingId,
+          variant: trigger.dataset.variant,
+        };
+        // The modal cancels the event to say it handled it. If it has not
+        // hydrated yet (slow phones), leave the request for it to pick up.
+        const unhandled = window.dispatchEvent(new CustomEvent("enquiry:open", { detail, cancelable: true }));
+        if (unhandled) (window as Window & { pendingEnquiry?: unknown }).pendingEnquiry = detail;
       });
 
       // Shared scroll-reveal: a single IntersectionObserver drives the

@@ -19,7 +19,7 @@ export interface NavLink {
 }
 
 export const navLinks: NavLink[] = [
-  { label: "Properties", href: "#properties" },
+  { label: "Recent Sales", href: "#properties" },
   { label: "About", href: "#about" },
   { label: "Areas", href: "#areas" },
   { label: "Resources", href: "#insights" },
@@ -29,24 +29,30 @@ export const navLinks: NavLink[] = [
 export const siteConfig = {
   business: {
     name: "Tarik Real Estate",
-    tagline: "Alexandria · Northern Virginia · DMV",
+    tagline: "Northern Virginia · DMV",
   },
   agent: {
     name: "Tarik",
     fullName: "Tarik Jabrane",
     title: "REALTOR®",
+    // Client's own wording — confirm the exact registered brokerage name.
+    broker: "Keller Williams / KW United",
+    // Tarik's Keller Williams profile page. Every KW logo and mention on the
+    // site links here; leave undefined to show them unlinked.
+    brokerUrl: "https://tjabrane.kw.com/" as string | undefined,
     licenseNumber: "VA License #000000", // TODO: CLIENT TO CONFIRM
   },
   contact: {
     phone: "703-862-1119",
     phoneHref: "tel:+17038621119",
+    smsHref: "sms:+17038621119",
     // Same number as phone/phoneHref above — wa.me needs it digits-only, no "+".
     whatsappHref: `https://wa.me/17038621119?text=${encodeURIComponent("Hi Tarik, let's talk!")}`,
-    email: "tarikrealestate@gmail.com",
-    location: "Alexandria, Virginia",
+    email: "tjabrane@kw.com",
+    location: "Northern Virginia",
     serviceArea: "Serving the Northern Virginia & DMV area",
   },
-  areasServed: ["Alexandria", "Northern Virginia", "Fairfax County", "Arlington", "Washington DC Metro"],
+  areasServed: ["Alexandria", "Fairfax County", "Arlington", "Loudoun County", "Prince William County"],
   socialLinks: {
     facebook: "https://www.facebook.com/share/1JFwnksybs/?mibextid=wwXIfr",
     instagram: "https://www.instagram.com/jabrane_real_estate_group?stkn=bW1zdXpvZGgwNHk4&utm_source=qr",
@@ -62,14 +68,16 @@ export const formsConfig = {
 
 export const seoConfig = {
   defaultDescription:
-    "Tarik Real Estate offers expert buying and selling guidance in Alexandria, Virginia and the Northern Virginia DMV area. Local knowledge, personal service, and strategic real estate expertise.",
+    "Tarik Real Estate offers expert buying and selling guidance across Northern Virginia: Alexandria, Fairfax, Arlington, Loudoun and Prince William. Local knowledge, personal service, and strategic real estate expertise.",
   keywords: [
-    "Alexandria Virginia real estate",
+    "Northern Virginia real estate",
     "Northern Virginia realtor",
     "DMV homes for sale",
     "Alexandria VA REALTOR",
     "Fairfax County real estate",
     "Arlington VA homes",
+    "Loudoun County real estate",
+    "Prince William County real estate",
   ],
   twitterHandle: undefined as string | undefined, // TODO: CLIENT TO CONFIRM — social handles, if any
 } as const;

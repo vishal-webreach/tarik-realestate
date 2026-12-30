@@ -22,7 +22,7 @@ This build is full of clearly-marked **placeholder content**. Before launch, rep
 - [x] **Phone** — `src/data/site-config.ts` `contact.phone` — confirmed from
       the client-supplied profile poster (703-862-1119).
 - [x] **Email** — `src/data/site-config.ts` `contact.email` — confirmed
-      (tarikrealestate@gmail.com).
+      (tjabrane@kw.com).
 - [ ] **Agent license number** — `src/data/site-config.ts` `agent.licenseNumber`.
 - [ ] **Listings** — `src/data/properties.ts`: `featuredProperties` and
       `recentSales`. The first featured entry is a placeholder for

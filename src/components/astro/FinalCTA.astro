@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from "../../data/site-config";
+import BrokerLink from "./BrokerLink.astro";
 ---
 
 <section
@@ -25,8 +26,8 @@ import { siteConfig } from "../../data/site-config";
         </h2>
         <p class="text-warm-gray text-base lg:text-lg leading-relaxed max-w-lg">
           Let's talk about your real estate goals — whether you're buying,
-          selling, or simply exploring what's possible in the Alexandria
-          and Northern Virginia market.
+          selling, or simply exploring what's possible in the Northern
+          Virginia market.
         </p>
       </div>
 
@@ -75,6 +76,12 @@ import { siteConfig } from "../../data/site-config";
               <circle cx="7" cy="6" r="1.5" stroke="currentColor" stroke-width="1.2" />
             </svg>
             <span class="text-warm-gray-light">{siteConfig.contact.location}</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" class="shrink-0 text-gold">
+              <path d="M2.5 12.5v-11h9v11M1 12.5h12M5 4h1M8 4h1M5 6.5h1M8 6.5h1M6 12.5V9.5h2v3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <BrokerLink class="text-warm-gray-light">{siteConfig.agent.broker}</BrokerLink>
           </div>
         </div>
 

@@ -8,8 +8,8 @@
   allows it.
 */
 @theme {
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 
   --color-cream: #faf8f5;
   --color-cream-dark: #f0ece4;

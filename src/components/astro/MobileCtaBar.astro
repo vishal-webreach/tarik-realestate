@@ -1,0 +1,54 @@
+---
+// Phone-only sticky bar with the two main calls to action. Slides in at the
+// same scroll depth as ScrollToTopButton, i.e. once the hero's own copies of
+// these buttons have scrolled away. The buttons open the shared enquiry modal
+// through the data-enquiry-open click handler in BaseLayout.astro.
+---
+
+<div
+  id="mobile-cta-bar"
+  role="region"
+  aria-label="Quick contact"
+  class="md:hidden fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 px-3 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] bg-cream border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.12)] invisible translate-y-full transition-all duration-300 motion-reduce:transition-none"
+>
+  <button
+    type="button"
+    data-enquiry-open
+    data-variant="homeValue"
+    class="min-h-12 px-2 flex items-center justify-center text-center bg-gold text-white text-[11px] font-medium leading-tight tracking-[0.08em] uppercase hover:bg-gold-dark transition-colors duration-200 focus-visible:outline-gold"
+  >
+    Get My Free Home Value
+  </button>
+  <button
+    type="button"
+    data-enquiry-open
+    data-variant="consultation"
+    class="min-h-12 px-2 flex items-center justify-center text-center bg-charcoal text-white text-[11px] font-medium leading-tight tracking-[0.08em] uppercase hover:bg-charcoal-light transition-colors duration-200 focus-visible:outline-gold"
+  >
+    Book a Consultation
+  </button>
+</div>
+
+<script>
+  const bar = document.getElementById("mobile-cta-bar");
+
+  if (bar) {
+    // Keep in step with SHOW_AFTER_PX in ScrollToTopButton.astro.
+    const SHOW_AFTER_PX = 600;
+
+    const update = () => {
+      // Step aside while someone is typing: with the on-screen keyboard open
+      // the bar would cover the little space that is left.
+      const typing = document.activeElement?.matches("input, textarea") ?? false;
+      const show = window.scrollY > SHOW_AFTER_PX && !typing;
+      bar.classList.toggle("invisible", !show);
+      bar.classList.toggle("translate-y-full", !show);
+    };
+
+    window.addEventListener("scroll", update, { passive: true });
+    document.addEventListener("focusin", update);
+    // activeElement only settles after focusout has finished.
+    document.addEventListener("focusout", () => setTimeout(update, 0));
+    update();
+  }
+</script>

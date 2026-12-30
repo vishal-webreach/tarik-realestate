@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { featuredProperties, recentSales } from "../../data/properties";
 import { HONEYPOT_FIELD, goToThankYou, submitEnquiry, validateEnquiryFields, type FieldError } from "../../lib/enquiryForm";
 
-type Variant = "buyer" | "seller" | "renter" | "general";
+type Variant = "buyer" | "seller" | "renter" | "general" | "homeValue" | "consultation";
 
 interface OpenDetail {
   listingId?: string;
@@ -18,6 +18,23 @@ const sourceByVariant: Record<Variant, string> = {
   seller: "Seller",
   renter: "Renter",
   general: "General",
+  homeValue: "Free Home Value",
+  consultation: "Consultation Request",
+};
+
+const eyebrowByVariant: Record<Variant, string> = {
+  buyer: "Buyers",
+  seller: "Sellers",
+  renter: "Renters",
+  general: "Contact",
+  homeValue: "Home Value",
+  consultation: "Consultation",
+};
+
+const messageLabelByVariant: Partial<Record<Variant, string>> = {
+  seller: "Brief Info of Property",
+  homeValue: "About Your Home (Beds, Baths, Condition)",
+  consultation: "Preferred Day, Time & Topic",
 };
 
 const listings = [...featuredProperties, ...recentSales];
@@ -35,11 +52,19 @@ const copyByVariant: Record<Variant, { title: string; description: string }> = {
   renter: {
     title: "Find Your Rental Property",
     description:
-      "Tell us your rental preferences and budget, and we'll help you find the right fit in Alexandria and the greater DMV area.",
+      "Tell us your rental preferences and budget, and we'll help you find the right fit in Northern Virginia and the greater DMV area.",
   },
   general: {
     title: "Let's Talk",
     description: "Have a question or want a free valuation? Send us a message.",
+  },
+  homeValue: {
+    title: "Get My Free Home Value",
+    description: "Share your property address and a few details, and Tarik will follow up with a free estimate of your home's value.",
+  },
+  consultation: {
+    title: "Book a Consultation",
+    description: "Tell us when suits you and what you'd like to discuss, and Tarik will get in touch to confirm a time.",
   },
 };
 
@@ -55,8 +80,7 @@ export default function EnquiryModal() {
   const openedAtRef = useRef<number>(Date.now());
 
   useEffect(() => {
-    function handleOpen(event: Event) {
-      const detail = (event as CustomEvent<OpenDetail>).detail ?? {};
+    function open(detail: OpenDetail) {
       setVariant(detail.variant ?? "general");
       setListingId(detail.listingId);
       setStatus("idle");
@@ -66,7 +90,20 @@ export default function EnquiryModal() {
       setIsOpen(true);
     }
 
+    function handleOpen(event: Event) {
+      event.preventDefault();
+      open((event as CustomEvent<OpenDetail>).detail ?? {});
+    }
+
     window.addEventListener("enquiry:open", handleOpen);
+
+    // A button tapped before this component hydrated (see BaseLayout.astro).
+    const win = window as Window & { pendingEnquiry?: OpenDetail };
+    if (win.pendingEnquiry) {
+      open(win.pendingEnquiry);
+      win.pendingEnquiry = undefined;
+    }
+
     return () => window.removeEventListener("enquiry:open", handleOpen);
   }, []);
 
@@ -104,9 +141,14 @@ export default function EnquiryModal() {
     const email = String(formData.get("email") ?? "").trim();
     const phone = String(formData.get("phone") ?? "").trim();
     const message = String(formData.get("message") ?? "").trim();
+    const address = String(formData.get("address") ?? "").trim();
     const honeypot = String(formData.get(HONEYPOT_FIELD) ?? "");
 
-    const validationError = validateEnquiryFields({ name, email, phone, message });
+    let validationError = validateEnquiryFields({ name, email, phone, message });
+    // Address sits above the message box, so its error takes priority over it.
+    if (variant === "homeValue" && address === "" && (!validationError || validationError.field === "message")) {
+      validationError = { field: "address", message: "Please enter your property address." };
+    }
     if (validationError) {
       setErrorMessage(validationError.message);
       setErrorField(validationError.field);
@@ -119,7 +161,15 @@ export default function EnquiryModal() {
     setErrorField(null);
 
     const result = await submitEnquiry(
-      { name, email, phone, message, source: sourceByVariant[variant], listingAddress: listing?.fullAddress },
+      {
+        name,
+        email,
+        phone,
+        message,
+        source: sourceByVariant[variant],
+        // Shown as the "Property" row in the lead email.
+        listingAddress: variant === "homeValue" ? address : listing?.fullAddress,
+      },
       honeypot,
       openedAtRef.current
     );
@@ -153,17 +203,11 @@ export default function EnquiryModal() {
         aria-modal="true"
         aria-labelledby="enquiry-modal-title"
         tabIndex={-1}
-        className="w-full max-w-md bg-cream p-8 shadow-2xl outline-none animate-scale-in"
+        className="w-full max-w-md max-h-full overflow-y-auto bg-cream p-8 shadow-2xl outline-none animate-scale-in"
       >
         <div className="mb-1 flex items-start justify-between">
           <p className="text-[10px] font-medium tracking-[0.3em] uppercase text-gold">
-            {variant === "buyer"
-              ? "Buyers"
-              : variant === "seller"
-                ? "Sellers"
-                : variant === "renter"
-                  ? "Renters"
-                  : "Contact"}
+            {eyebrowByVariant[variant]}
           </p>
           <button
             type="button"
@@ -251,9 +295,26 @@ export default function EnquiryModal() {
               className={fieldClass("phone")}
             />
           </div>
+          {variant === "homeValue" && (
+            <div>
+              <label htmlFor="enquiry-address" className="block text-[10px] font-medium tracking-[0.2em] uppercase text-warm-gray mb-1.5">
+                Property Address
+              </label>
+              <input
+                id="enquiry-address"
+                name="address"
+                type="text"
+                autoComplete="street-address"
+                maxLength={200}
+                required
+                aria-invalid={errorField === "address"}
+                className={fieldClass("address")}
+              />
+            </div>
+          )}
           <div>
             <label htmlFor="enquiry-message" className="block text-[10px] font-medium tracking-[0.2em] uppercase text-warm-gray mb-1.5">
-              {variant === "seller" ? "Brief Info of Property" : "Message"}
+              {messageLabelByVariant[variant] ?? "Message"}
             </label>
             <textarea
               id="enquiry-message"

@@ -13,7 +13,7 @@ import livingRoom from "../assets/photos/livingRoom.jpg";
 // modal with the given `variant` — never both.
 export type HeroCta =
   | { label: string; href: string; variant?: never }
-  | { label: string; href?: never; variant: "buyer" | "seller" | "renter" | "general" };
+  | { label: string; href?: never; variant: "buyer" | "seller" | "renter" | "general" | "homeValue" | "consultation" };
 
 export interface HeroSlide {
   id: string;
@@ -31,13 +31,13 @@ export const heroSlides: HeroSlide[] = [
   {
     id: "buy",
     image: brickMansion,
-    imageAlt: "Elegant brick mansion with manicured lawn in Alexandria, Virginia",
-    eyebrow: "Alexandria · Northern Virginia · DMV",
+    imageAlt: "Elegant brick mansion with manicured lawn in Northern Virginia",
+    eyebrow: "Northern Virginia · DMV",
     heading: ["Find Your", "Next Place"],
     emphasis: "to Call Home.",
-    subheading: ["Trusted guidance for buying, renting and investing right here in Northern Virginia and beyond."],
-    primaryCta: { label: "Explore Properties", href: "#properties" },
-    secondaryCta: { label: "Contact Us", variant: "general" },
+    subheading: ["Trusted guidance for buying, selling, renting and investing across Alexandria, Fairfax, Arlington, Loudoun County and Prince William County."],
+    primaryCta: { label: "Get My Free Home Value", variant: "homeValue" },
+    secondaryCta: { label: "Book a Consultation", variant: "consultation" },
   },
   {
     id: "sell",
@@ -47,8 +47,8 @@ export const heroSlides: HeroSlide[] = [
     heading: ["Position Your Property"],
     emphasis: "for Its Next Chapter.",
     subheading: ["Tarik provides thoughtful guidance from preparation and pricing strategy through negotiation and closing."],
-    primaryCta: { label: "Explore Properties", href: "#properties" },
-    secondaryCta: { label: "Contact Us", variant: "general" },
+    primaryCta: { label: "Get My Free Home Value", variant: "homeValue" },
+    secondaryCta: { label: "Book a Consultation", variant: "consultation" },
   },
   {
     id: "relocate",
@@ -60,7 +60,7 @@ export const heroSlides: HeroSlide[] = [
     subheading: [
       "Tarik helps families understand communities, evaluate properties, and navigate the transition with personalized guidance from start to finish.",
     ],
-    primaryCta: { label: "Explore Properties", href: "#properties" },
-    secondaryCta: { label: "Contact Us", variant: "general" },
+    primaryCta: { label: "Get My Free Home Value", variant: "homeValue" },
+    secondaryCta: { label: "Book a Consultation", variant: "consultation" },
   },
 ];

@@ -12,7 +12,7 @@ const rawProperties = [...featuredProperties, ...recentSales].filter((p) => p.de
 const properties = await Promise.all(
   rawProperties.map(async (property) => {
     const gallery = await Promise.all(
-      property.details!.gallery.map((img) => getImage({ src: img, width: 1000, height: 667, format: "webp" }))
+      property.details!.gallery.map((img) => getImage({ src: img, width: 1000, height: 667, format: "webp", quality: 70 }))
     );
     return { property, gallery };
   })
@@ -55,6 +55,7 @@ const properties = await Promise.all(
                   <img
                     src={i === 0 ? img.src : undefined}
                     data-src={img.src}
+                    loading="lazy"
                     alt={`${property.fullAddress} — photo ${i + 1} of ${gallery.length}`}
                     width={img.attributes.width}
                     height={img.attributes.height}

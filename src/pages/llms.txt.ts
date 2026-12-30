@@ -11,11 +11,11 @@ export const GET: APIRoute = ({ site }) => {
 
   const body = `# ${siteConfig.business.name}
 
-> ${siteConfig.agent.fullName}, ${siteConfig.agent.title}, serving ${siteConfig.contact.location} and the greater Northern Virginia / DMV region — buying, selling, and renting residential real estate.
+> ${siteConfig.agent.fullName}, ${siteConfig.agent.title}, serving ${siteConfig.contact.location} and the greater DMV region — buying, selling, and renting residential real estate.
 
 ## Site
 
-- [Homepage](${homeURL}): Featured and recently sold listings, buyer/seller/renter enquiry forms, real estate investment guidance, Morocco/international real estate assistance, agent bio, areas served, client testimonials, and real estate resources/insights.
+- [Homepage](${homeURL}): Recent sales, buyer/seller/renter enquiry forms, real estate investment guidance, Morocco/international real estate assistance, agent bio, areas served, client testimonials, and real estate resources/insights.
 
 ## Areas served
 
@@ -24,6 +24,7 @@ ${siteConfig.areasServed.map((area) => `- ${area}`).join("\n")}
 ## Contact
 
 - Agent: ${siteConfig.agent.fullName}, ${siteConfig.agent.title}
+- Brokerage: ${siteConfig.agent.broker}
 - Phone: ${siteConfig.contact.phone}
 - Email: ${siteConfig.contact.email}
 `;

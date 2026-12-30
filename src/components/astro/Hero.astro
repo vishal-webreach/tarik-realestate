@@ -1,27 +1,68 @@
 ---
-import { Image } from "astro:assets";
+import { getImage } from "astro:assets";
 import { heroSlides } from "../../data/heroSlides";
 import { siteConfig } from "../../data/site-config";
+import BrokerLink from "./BrokerLink.astro";
+
+// Phones get a portrait crop: the hero is tall and narrow there, so most of a
+// landscape photo would be downloaded only to be cropped away by the browser.
+const PHONE = "(max-width: 767px)";
+// object-cover on a ~92vh box: on tall screens height, not width, decides the size.
+const DESKTOP_SIZES = "max(100vw, 164vh)";
+
+const slides = await Promise.all(
+  heroSlides.map(async (slide) => {
+    const set = async (sizes: [number, number][], format: "avif" | "webp", quality: number) =>
+      (
+        await Promise.all(
+          sizes.map(async ([width, height]) => {
+            const { src } = await getImage({ src: slide.image, width, height, fit: "cover", format, quality });
+            return `${src} ${width}w`;
+          })
+        )
+      ).join(", ");
+    const portrait: [number, number][] = [[480, 864], [710, 1278]];
+    const landscape: [number, number][] = [[1280, 720], [1920, 1080]];
+    const [phoneAvif, phoneWebp, wideAvif, wideWebp, fallback] = await Promise.all([
+      set(portrait, "avif", 45),
+      set(portrait, "webp", 60),
+      set(landscape, "avif", 45),
+      set(landscape, "webp", 60),
+      getImage({ src: slide.image, width: 1280, height: 720, fit: "cover", format: "webp", quality: 60 }),
+    ]);
+    return { phoneAvif, phoneWebp, wideAvif, wideWebp, fallback: fallback.src };
+  })
+);
+
+// Only the first slide ships real URLs. The others are stacked underneath it
+// (so loading="lazy" would not hold them back) and are filled in by the script.
+const srcset = (i: number, value: string) => (i === 0 ? { srcset: value } : { "data-srcset": value });
 ---
 
 <section
-  class="relative w-full min-h-[88vh] lg:min-h-[92vh] flex items-end pt-24 lg:pt-28"
-  aria-label="Find your next home in Alexandria, Virginia"
+  class="relative w-full min-h-[88vh] lg:min-h-[92vh] flex items-end pt-24 lg:pt-37"
+  aria-label="Find your next home in Northern Virginia"
   data-hero-slider
 >
   {/* Slide backgrounds */}
   <div class="absolute inset-0 overflow-hidden">
-    {heroSlides.map((slide, i) => (
+    {slides.map((slide, i) => (
       <div class="hero-slide absolute inset-0" class:list={{ "is-active": i === 0 }} data-slide>
-        <Image
-          src={slide.image}
-          alt=""
-          width={1920}
-          height={1080}
-          class="w-full h-full object-cover object-center"
-          loading={i === 0 ? "eager" : "lazy"}
-          fetchpriority={i === 0 ? "high" : "low"}
-        />
+        <picture>
+          <source media={PHONE} type="image/avif" sizes="100vw" {...srcset(i, slide.phoneAvif)} />
+          <source media={PHONE} type="image/webp" sizes="100vw" {...srcset(i, slide.phoneWebp)} />
+          <source type="image/avif" sizes={DESKTOP_SIZES} {...srcset(i, slide.wideAvif)} />
+          <source type="image/webp" sizes={DESKTOP_SIZES} {...srcset(i, slide.wideWebp)} />
+          <img
+            src={i === 0 ? slide.fallback : undefined}
+            data-src={i === 0 ? undefined : slide.fallback}
+            alt=""
+            width={1920}
+            height={1080}
+            class="w-full h-full object-cover object-center"
+            fetchpriority={i === 0 ? "high" : "low"}
+          />
+        </picture>
       </div>
     ))}
     {/* Layered overlay: bottom-weighted for text legibility. Explicit z-10
@@ -187,9 +228,29 @@ import { siteConfig } from "../../data/site-config";
         ))}
       </div>
 
+      {/* Tap-to-call/text + brokerage — shared by every slide, so it stays put
+         while the copy above crossfades */}
+      <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <a href={siteConfig.contact.phoneHref} class="inline-flex items-center gap-2 py-1 text-white text-[13px] font-medium tracking-wide hover:text-gold transition-colors duration-200 focus-visible:outline-white">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" class="shrink-0 text-gold">
+            <path d="M1.5 3.5C1.5 2.4 2.4 1.5 3.5 1.5h.6c.4 0 .8.25.95.63l.9 2.1c.17.4.07.87-.25 1.17l-.7.65c.6 1.2 1.5 2.1 2.7 2.7l.65-.7c.3-.32.77-.42 1.17-.25l2.1.9c.38.15.63.55.63.95v.6c0 1.1-.9 2-2 2C4.4 12.5 1.5 9.6 1.5 3.5z" stroke="currentColor" stroke-width="1.2" />
+          </svg>
+          Call {siteConfig.contact.phone}
+        </a>
+        <a href={siteConfig.contact.smsHref} class="inline-flex items-center gap-2 py-1 text-white text-[13px] font-medium tracking-wide hover:text-gold transition-colors duration-200 focus-visible:outline-white">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" class="shrink-0 text-gold">
+            <path d="M1.5 2.5h11v7h-6l-3 2.5v-2.5h-2z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+          Text {siteConfig.contact.phone}
+        </a>
+      </div>
+      <p class="mt-3 text-white/70 text-[12px] tracking-wide">
+        {siteConfig.agent.fullName}, {siteConfig.agent.title} · <BrokerLink>{siteConfig.agent.broker}</BrokerLink>
+      </p>
+
       {/* Slide navigation */}
       {heroSlides.length > 1 && (
-        <div class="flex items-center gap-2 mt-12" role="group" aria-label="Hero slides">
+        <div class="flex items-center gap-2 mt-8" role="group" aria-label="Hero slides">
           {heroSlides.map((slide, i) => (
             <button
               type="button"
@@ -262,8 +323,23 @@ import { siteConfig } from "../../data/site-config";
     let current = 0;
     let timer: number | undefined;
 
+    // Swap a slide's data-src/data-srcset into real attributes, once.
+    const load = (index: number) => {
+      slides[(index + total) % total]?.querySelectorAll<HTMLElement>("[data-src], [data-srcset]").forEach((el) => {
+        if (el.dataset.srcset) el.setAttribute("srcset", el.dataset.srcset);
+        if (el.dataset.src) el.setAttribute("src", el.dataset.src);
+        el.removeAttribute("data-srcset");
+        el.removeAttribute("data-src");
+      });
+    };
+    const isLoaded = (index: number) => {
+      const img = slides[(index + total) % total]?.querySelector("img");
+      return !!img && img.complete && img.naturalWidth > 0;
+    };
+
     const show = (index: number) => {
       current = (index + total) % total;
+      load(current);
       slides.forEach((slide, i) => slide.classList.toggle("is-active", i === current));
       contents.forEach((content, i) => {
         const active = i === current;
@@ -275,18 +351,27 @@ import { siteConfig } from "../../data/site-config";
         dot.setAttribute("aria-current", String(i === current));
       });
 
-      // Bump the next image to eager once the user is actively browsing,
-      // so the upcoming crossfade never reveals an unloaded frame.
-      const upcoming = slides[(current + 1) % total]?.querySelector("img");
-      if (upcoming instanceof HTMLImageElement) upcoming.loading = "eager";
+      load(current + 1);
     };
 
     const stop = () => window.clearInterval(timer);
     const start = () => {
       if (reduceMotion || total < 2) return;
       stop();
-      timer = window.setInterval(() => show(current + 1), 6000);
+      timer = window.setInterval(() => {
+        // Never crossfade to a photo that hasn't arrived yet — wait a turn.
+        load(current + 1);
+        if (isLoaded(current + 1)) show(current + 1);
+      }, 6000);
     };
+
+    // Fetch the second photo after the page has settled, ahead of the first
+    // rotation. Reduced-motion visitors only load the slides they pick.
+    if (!reduceMotion && total > 1) {
+      const preloadNext = () => window.setTimeout(() => load(current + 1), 2500);
+      if (document.readyState === "complete") preloadNext();
+      else window.addEventListener("load", preloadNext);
+    }
 
     dots.forEach((dot, i) =>
       dot.addEventListener("click", () => {
